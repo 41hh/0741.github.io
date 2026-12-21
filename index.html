@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梦笺 — 时序流转，叙写不停</title>
+<meta name="description" content="梦笺，一个记录梦境、寄给未来的私人手账。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%235b4234'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6e9d2'>笺</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 漂浮光尘 -->
+<div id="dust" class="dust" aria-hidden="true"></div>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <a class="brand" href="#home" data-nav="home" aria-label="梦笺首页">
+    <span class="brand-seal">笺</span>
+    <span class="brand-text">梦笺</span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#home"       data-nav="home">首页</a>
+    <a href="#write"      data-nav="write">记梦</a>
+    <a href="#timeline"   data-nav="timeline">梦河</a>
+    <a href="#letter"     data-nav="letter">寄梦</a>
+    <a href="#collection" data-nav="collection">梦集</a>
+    <a href="#profile"    data-nav="profile">个人中心</a>
+  </nav>
+  <a href="#profile" data-nav="profile" class="avatar" title="个人中心"><span></span></a>
+</header>
+
+<main id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="page home is-active" id="p-home">
+    <div class="home-scene" id="homeScene"></div>
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="home-copy">
+      <div class="copy-lines">
+        <p class="cl-1">时序流转，叙写不停</p>
+        <p class="cl-2">让每一个梦想，都拥有可以抵达的来日</p>
+      </div>
+      <a href="#write" class="cta" data-nav="write"><span>开始写梦</span><i class="cta-glow"></i></a>
+    </div>
+    <div class="scroll-tip">轻触开始，翻开属于你的梦 <b>⌄</b></div>
+  </section>
+
+  <!-- ============ 记梦 ============ -->
+  <section class="page inner" id="p-write">
+    <div class="notebook-wrap">
+      <div class="notebook" style="--cover:url('../images/notebook_base.png')">
+        <div class="tabs">
+          <button class="tab is-active" data-nav="write">记梦</button>
+          <button class="tab" data-nav="timeline">梦河</button>
+          <button class="tab" data-nav="letter">寄梦</button>
+          <button class="tab" data-nav="collection">梦集</button>
+        </div>
+
+        <div class="write-top">
+          <div class="write-head">
+            <span class="to-note">TO NOTE</span>
+            <div class="meta-fields">
+              <label class="fld"><span>title</span><input id="wTitle" maxlength="36" placeholder="给梦起个名字"></label>
+              <label class="fld"><span>date</span><input id="wDate" type="date"></label>
+            </div>
+          </div>
+          <div class="ruled">
+            <textarea id="wBody" spellcheck="false" placeholder="今夜，我梦见……"></textarea>
+          </div>
+          <button class="stamp-btn" id="saveDream">保存梦境</button>
+        </div>
+
+        <div class="saved-wrap">
+          <div class="saved-title">已珍藏的梦 <span id="dreamCount">0</span></div>
+          <div class="saved-list" id="dreamList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 梦河 ============ -->
+  <section class="page inner" id="p-timeline">
+    <div class="notebook-wrap">
+      <div class="notebook" style="--cover:url('../images/notebook_base.png')">
+        <div class="tabs">
+          <button class="tab" data-nav="write">记梦</button>
+          <button class="tab is-active" data-nav="timeline">梦河</button>
+          <button class="tab" data-nav="letter">寄梦</button>
+          <button class="tab" data-nav="collection">梦集</button>
+        </div>
+
+        <div class="month-switch">
+          <button class="ms-arrow" id="monthPrev" aria-label="上个月">‹</button>
+          <button class="ms-label" id="monthLabel">2026 年 11 月 <span>⌄</span></button>
+          <button class="ms-arrow" id="monthNext" aria-label="下个月">›</button>
+        </div>
+
+        <div class="photo-grid" id="photoGrid"></div>
+
+        <div class="river-note">
+          <span class="rn-line"></span>
+          <p>时间像河，梦是漂在上面的光。<br>点开任一帧，看看那晚的你。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 寄梦 ============ -->
+  <section class="page inner" id="p-letter">
+    <div class="notebook-wrap">
+      <div class="notebook" style="--cover:url('../images/notebook_base.png')">
+        <div class="tabs">
+          <button class="tab" data-nav="write">记梦</button>
+          <button class="tab" data-nav="timeline">梦河</button>
+          <button class="tab is-active" data-nav="letter">寄梦</button>
+          <button class="tab" data-nav="collection">梦集</button>
+        </div>
+
+        <div class="letter-envelope" id="envelopeFlip" aria-label="寄往未来的信封">
+          <div class="env-inner">
+            <img class="env-face env-front" src="../images/envelope.png" alt="信封正面" draggable="false">
+            <img class="env-face env-back" src="../images/envelope_back.png" alt="信封背面" draggable="false">
+          </div>
+        </div>
+
+        <div class="letter-stage">
+          <button class="open-hotspot" id="openLetter" aria-label="打开信封">
+            <span class="open-hotspot-label">open</span>
+          </button>
+          <div class="letter-flyout" id="letterFlyout">
+            <div class="lp-head">TO 未来的你</div>
+            <div class="lp-lines" id="lpLines"></div>
+          </div>
+        </div>
+
+        <div class="write-top letter-write">
+          <div class="write-head">
+            <span class="to-note">TO NOTE</span>
+            <div class="meta-fields">
+              <label class="fld"><span>title</span><input id="lTitle" maxlength="36" placeholder="写给未来的标题"></label>
+              <label class="fld"><span>date</span><input id="lDate" type="date"></label>
+            </div>
+          </div>
+          <div class="ruled">
+            <textarea id="lBody" spellcheck="false" placeholder="亲爱的未来的我，愿你……"></textarea>
+          </div>
+          <div class="letter-actions">
+            <button class="stamp-btn" id="sealLetter">封存寄出</button>
+            <span class="sent-tip" id="sentTip"></span>
+          </div>
+        </div>
+
+        <div class="saved-wrap">
+          <div class="saved-title">已寄出的信 <span id="letterCount">0</span></div>
+          <div class="saved-list" id="letterList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 梦集 ============ -->
+  <section class="page inner" id="p-collection">
+    <div class="notebook-wrap">
+      <div class="notebook" style="--cover:url('../images/notebook_base.png')">
+        <div class="tabs">
+          <button class="tab" data-nav="write">记梦</button>
+          <button class="tab" data-nav="timeline">梦河</button>
+          <button class="tab" data-nav="letter">寄梦</button>
+          <button class="tab is-active" data-nav="collection">梦集</button>
+        </div>
+
+        <div class="sticky-grid" id="stickyGrid"></div>
+
+        <div class="collection-bar">
+          <button class="add-sticky" id="addSticky">＋ 贴一张新的梦</button>
+          <span class="hint">轻点便签，翻到背面</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 个人中心 ============ -->
+  <section class="page inner" id="p-profile">
+    <div class="profile-wrap">
+      <div class="profile-paper">
+        <div class="profile-head">
+          <div class="profile-avatar"><span>梦</span><i class="avatar-ring"></i></div>
+          <div class="profile-who">
+            <h2>追梦人</h2>
+            <p>每一个梦，都值得被好好收藏</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="statDreams">0</b><span>记录的梦</span></div>
+          <div class="stat"><b id="statLetters">0</b><span>寄出的信</span></div>
+          <div class="stat"><b id="statStickies">0</b><span>收藏的便签</span></div>
+          <div class="stat"><b id="statDays">1</b><span>相伴天数</span></div>
+        </div>
+
+        <div class="profile-section">
+          <h3>我的足迹</h3>
+          <a class="row" href="#write" data-nav="write"><span class="row-ico">✎</span><span>我的梦境本</span><b>›</b></a>
+          <a class="row" href="#timeline" data-nav="timeline"><span class="row-ico">◷</span><span>梦河时间轴</span><b>›</b></a>
+          <a class="row" href="#letter" data-nav="letter"><span class="row-ico">✉</span><span>寄出的信</span><b>›</b></a>
+          <a class="row" href="#collection" data-nav="collection"><span class="row-ico">▤</span><span>梦集便签</span><b>›</b></a>
+        </div>
+
+        <div class="profile-section">
+          <h3>关于</h3>
+          <button class="row info-row" data-info="about"><span class="row-ico">✦</span><span>关于梦笺</span><b>›</b></button>
+          <button class="row info-row" data-info="design"><span class="row-ico">◈</span><span>设计理念</span><b>›</b></button>
+          <button class="row info-row" data-info="contact"><span class="row-ico">☏</span><span>联系我们</span><b>›</b></button>
+        </div>
+
+        <div class="profile-foot">
+          <span>© 2026 梦笺 · All Rights Reserved</span>
+          <button class="clear-btn" id="clearData">清空我的数据</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="footer" id="footer">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <h4>Helpful Link 帮助链接</h4>
+      <a href="#write" data-nav="write">导梦</a>
+      <a href="#timeline" data-nav="timeline">梦河</a>
+      <a href="#letter" data-nav="letter">寄梦</a>
+      <a href="#collection" data-nav="collection">梦集</a>
+      <button class="info-row" data-info="faq">常见问题 FAQ</button>
+    </div>
+    <div class="foot-col">
+      <h4>Company 关于我们</h4>
+      <button class="info-row" data-info="about">关于梦笺</button>
+      <button class="info-row" data-info="design">设计理念</button>
+      <button class="info-row" data-info="contact">联系我们</button>
+    </div>
+    <div class="foot-col">
+      <h4>Compliance 合规声明</h4>
+      <button class="info-row" data-info="terms">用户协议</button>
+      <button class="info-row" data-info="privacy">隐私说明</button>
+      <button class="info-row" data-info="disclaimer">免责声明</button>
+    </div>
+  </div>
+  <div class="foot-copy">© 2026 梦笺 All Rights Reserved</div>
+</footer>
+
+<!-- 信息弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">梦笺</h3>
+    <div id="modalBody"></div>
+    <button class="modal-ok" id="modalOk">知道了</button>
+  </div>
+</div>
+
+<!-- 图片查看 -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <img id="lbImg" src="" alt="梦境存档">
+  <p id="lbCap"></p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
